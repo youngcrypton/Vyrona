@@ -1,4 +1,4 @@
-# Vyrona — API, Database & Realtime Contract (`v1.1.4`)
+# Vyrona — API, Database & Realtime Contract (`v1.1.5`)
 
 > **Scope:** Vyrona (`xyz.vyrona.app`) — Supabase PostgreSQL + Cloudflare Worker (`apps/api`) + Cloudflare Pages (`apps/web`) + Expo Native Android (`apps/mobile`).  
 > **Address Invariant:** All Solana base58 addresses (`wallet_address`, `token_address`, `pool_address`, `sgt_mint`) are stored and compared **case-sensitively**. Never call `.toLowerCase()` on Solana addresses.
@@ -101,7 +101,8 @@ All tables enable RLS. The mobile client uses the Supabase `anon` key + Vyrona s
 | `GET /api/cg/solana/token/:address/ohlcv` | `GET /onchain/networks/solana/tokens/{address}/ohlcv/{timeframe}` | `60s` | Validated timeframes only (`day`, `hour`, `minute`). |
 | `GET /api/cg/solana/pool/:address/liquidity-events` | `GET /onchain/networks/solana/pools/{address}/liquidity_events` | `60s` | Powers LP-drain warning badge on Token Intel & Alpha Calls. |
 | `GET /api/cg/solana/pulse?tab=trending\|new\|radar&page=1..10` | `.../trending_pools`, `.../new_pools`, `.../pools/megafilter` | `60s` | Deduplicated per `tokenAddress`; Megafilter uses `networks=solana` & `checks=good_gt_score` (never `checks=no_honeypot`); 3-tier token logos. |
-| `GET /api/cg/solana/search?q=...` | `GET /onchain/search/pools?network=solana`, direct `tokens/multi/{address}`, `GET /rwas/markets` | `30s` | Direct base58 mint lookup + pool & RWA search + 3-tier logos. |
+| `GET /api/cg/solana/search?q=...` | `GET /onchain/search/pools?network=solana`, batch `tokens/multi/{addresses}`, `GET /rwas/markets` | `30s` | Strips `$` prefix; filters unverified `>$50M` wash-liquidity spoofs; eliminates unrelated pool-pair bleed; returns mint-deduplicated `tokens[]` (with inline `pools[]`) + individual `markets[]` + 3-tier logos. |
+| `GET /api/cg/solana/discover?mode=pools\|coins` | `GET /onchain/pools/megafilter` (`networks=solana`) or `GET /coins/markets?category=solana-ecosystem` + `GET /coins/list?include_platform=true` | `45s` / `60s` / `24h` | Strictly Solana-only discovery: DEX (`raydium`/`orca`/`meteora`/`pumpswap`), min liquidity/volume/MCap, sort, `checks=good_gt_score` (never `no_honeypot`); separates coin-level Market Cap from pool reserves. |
 | `GET /api/cg/rwa/markets?page=1..5` | `GET /rwas/markets`, `GET /rwas/issuers/list` | `60s` / `24h` | Marks assets `isRwa: true` (regulated issuers exempt from mint/freeze flags). |
 | `GET /api/cg/rwa/:id` | `GET /rwas/{id}` (`perps_market_data`, `sparkline`, `tokens`), `GET /rwas/{id}/tickers`, `GET /rwas/{id}/market_chart`, `GET /coins/{id}` | `60s` / `5m` | Full RWA terminal: perps metrics, tokenized issuers/chains, CEX/DEX tickers, fundamentals, regulated issuer exemption. |
 | `GET /api/cg/rwa/:id/chart?days=1\|7\|30\|365` | `GET /rwas/{id}/market_chart` | `60s` | Multi-timeframe RWA price series (`1d`, `7d`, `30d`, `365d`). |

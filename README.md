@@ -15,12 +15,12 @@ Built 100% net-new from scratch during December 2026 on top of the official Sola
 | **Terms of Service** | https://vyrona-web.pages.dev/terms |
 | **Android App Links (`assetlinks.json`)** | https://vyrona-web.pages.dev/.well-known/assetlinks.json |
 | **HTTPS API & CoinGecko Proxy** | https://vyrona-web.pages.dev/health *(routed via Cloudflare Pages `VYRONA_API` Service Binding to `vyrona-api`)* |
-| **Signed `arm64-v8a` Release APK (`v1.1.4`, `versionCode 6`)** | `[ADD GITHUB RELEASE v1.1.4 APK URL HERE]` *(local build artifact: `dist/vyrona-v1.1.4-release.apk`)* |
+| **Signed `arm64-v8a` Release APK (`v1.1.5`, `versionCode 7`)** | [Download v1.1.5 APK (EAS)](https://expo.dev/artifacts/eas/yYUZiKOKwUQ16tACLanRJEenu8QKohbubxTS8jwpAKE.apk) *(or attach `dist/vyrona-v1.1.5-release.apk` to GitHub Release `v1.1.5`)* |
 | **Demo Video (`<= 3 min`)** | `[ADD PUBLIC DEMO VIDEO URL HERE]` *(recording script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))* |
 | **dApp Store Submission Kit** | [docs/DAPP_STORE_SUBMISSION.md](docs/DAPP_STORE_SUBMISSION.md) |
 | **API & Database Contract** | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) |
 
-### Phone Screenshots (`v1.1.4` Standalone Release APK — `1080 × 1920`)
+### Phone Screenshots (`v1.1.5` Standalone Release APK — `1080 × 1920`)
 
 | Wallet-Native SIWS | Signed Alpha Calls | Live Token & RWA Cards | Token Intel (`GT Verified`) |
 |---|---|---|---|
@@ -34,12 +34,12 @@ Built 100% net-new from scratch during December 2026 on top of the official Sola
 
 All wallet signing, alpha calls, Memo proofs, and SOL tips target **Solana Devnet**, while SGT and `.skr` domain lookups run read-only on Solana mainnet from the backend. No physical Seeker hardware or real funds are needed:
 
-1. **Install Fake Wallet & Vyrona `v1.1.4` side-by-side** on any Android device or `arm64-v8a` emulator:
+1. **Install Fake Wallet & Vyrona `v1.1.5` side-by-side** on any Android device or `arm64-v8a` emulator:
    - Fake Wallet (`v2.2.1`): https://github.com/solana-mobile/mobile-wallet-adapter/releases/download/v2.2.1/fakewallet-v1-release.apk *(switch cluster to Devnet and airdrop test SOL if testing Memo proofs or Devnet SOL tips)*.
-   - Vyrona `v1.1.4` (`xyz.vyrona.app`): install from the GitHub Release APK link above.
+   - Vyrona `v1.1.5` (`xyz.vyrona.app`): install from the signed APK link above.
 2. **Sign In via MWA SIWS:** Tap **Sign In with Solana Wallet** → select Fake Wallet → approve the single-use SIWS nonce (`vyrona-web.pages.dev`).
 3. **Explore Seeded Live Channels:** Fresh installs open directly into live seeded channels — **Solana Pulse**, **RWA & xStocks**, and **Seeker Verified Alpha** (SGT posting gate enforced server-side).
-4. **Inspect Pulse & RWA Intelligence:** Open **Pulse** → check the pinned `SKR` spotlight, switch across `Trending`, `New`, `Radar`, and `RWAs`, and tap **`NVDA`** (interactive multi-timeframe RWA chart, Perps market data, Tokenized Issuers & Chains, Top CEX/DEX Markets, and regulated issuer exemption) or any Solana token (interactive OHLCV chart, Buy vs. Sell pressure, official GeckoTerminal 5-pillar `GT Score`, holder buckets, Top 10 whale wallets, and live on-chain trades).
+4. **Inspect Pulse Search, Solana Discovery Filters & RWA Intelligence:** Open **Pulse** → check the pinned `SKR` spotlight, search `$BTC` or `$ETH` to see spoof-filtered **Tokens | Markets** views with expandable inline Solana DEX pools (`N pools ▾`), tap **Filters** to filter **Solana DEX Pools** (Raydium, Orca, Meteora, PumpSwap, Min Liquidity, Min Volume, `Good GT Score`) or **Solana Ecosystem Coins** (Market Cap / Volume), and tap **`NVDA`** or any Solana token for full multi-timeframe charts, Buy/Sell pressure, official 5-pillar `GT Score`, holder buckets, whales, and live swaps.
 5. **Run `@vyronaintelbot` Anywhere:** Open any channel, group, or DM, type `/` to trigger command autocomplete, and send `/price $SOL` or `/rwa gold` to get an instant live CoinGecko card with interactive inline buttons.
 6. **Test Phone-Native & Wallet Flows:** Hold the microphone icon to record and play back a private voice note, tap the QR scanner to inspect a Solana address or quick-sample token, or tap **Post Signed Alpha Call** / long-press a peer message → **Tip Devnet SOL** to verify live MWA signing end-to-end.
 
@@ -69,9 +69,12 @@ packages/shared (Shared TypeScript contracts)
 - **Backend-Only Analyst SDK:** `@coingecko/coingecko-typescript` runs strictly inside `apps/api` (`environment: 'pro'`, built-in `maxRetries: 2`, zero manual retry loops). `COINGECKO_PRO_API_KEY` is stored exclusively as a Cloudflare Worker secret and injected server-side as `x-cg-pro-api-key`. Zero keys are bundled in `apps/mobile` or the APK.
 - **Zero Enterprise-Only Endpoints:** Strictly avoids all 6 Enterprise-only (`10005`) endpoints (`/coins/{id}/circulating_supply_chart*`, `/coins/{id}/total_supply_chart*`, `/onchain/simple/token_price/multi`, `/onchain/tokens/multi`).
 - **3-Tier Permanent Token Logo Pipeline:**
-  1. **Tier 1 (CoinGecko CDN Batch Enrichment):** Batch-enriches pools missing `image_url` via `cg.onchain.networks.tokens.multi.getAddresses(..., { network: 'solana' })` (up to 30 mints per credit).
+  1. **Tier 1 (CoinGecko CDN Batch Enrichment):** Rejects Cloudflare-gated `assets.geckoterminal.com` 403 proxy URLs and batch-enriches pools missing `image_url` via `cg.onchain.networks.tokens.multi.getAddresses(..., { network: 'solana' })` (up to 30 mints per credit) to pull reliable `coin-images.coingecko.com` logos.
   2. **Tier 2 (Fast IPFS Rewriting + Mainnet On-Chain Fallback):** Rewrites deprecated/429 IPFS gateways (`ipfs://`, `ipfs.io`, `nftstorage.link`, `gateway.pinata.cloud`, `cf-ipfs.com`) to fast gateways (`pump.mypinata.cloud` / `ipfs.filebase.io`) and resolves any remaining missing Solana logos from Solana mainnet Metaplex / Token-2022 metadata accounts via batched `getMultipleAccounts` (with RPC `429` fallback; zero competing market-data APIs).
   3. **Tier 3 (Zero-Null Edge Caching):** Only non-null validated HTTPS logo URLs are cached for 24 hours in Cloudflare Cache API so transient upstream errors never poison the cache.
+- **Spoof-Filtered Solana Search & Dual-Mode Solana Discovery:**
+  - `GET /api/cg/solana/search` strips leading `$` prefixes (`$BTC`, `$ETH`, `$SOL`), filters unverified copycat wash-liquidity pools (`>$50M` liquidity with no CoinGecko listing or `gt_verified`), eliminates unrelated pool-pair bleed, and returns both mint-deduplicated **`Tokens`** (with expandable inline Solana DEX `pools[]`, `Verified` & `Wrapped` badges) and individual **`Markets`** pools.
+  - `GET /api/cg/solana/discover` powers two strictly Solana-focused discovery modes: **Solana DEX Pools** (`/onchain/pools/megafilter` with `networks=solana`, DEX filter for `raydium`/`orca`/`meteora`/`pumpswap`, min liquidity/volume, sort, and `checks=good_gt_score`) and **Solana Ecosystem Coins** (`/coins/markets?category=solana-ecosystem` paired with 24h-cached `/coins/list?include_platform=true` Solana mint mapping, keeping coin-level Market Cap distinct from DEX pool reserves).
 - **Rich RWA & Token Fundamentals Endpoints:**
   - `/rwas/markets` + `/rwas/issuers/list` (24h cached issuers) for paginated RWA markets (`GET /api/cg/rwa/markets`).
   - `/rwas/{id}` (`perps_market_data: true`, `sparkline: true`, `tokens: true`), `/rwas/{id}/tickers`, `/rwas/{id}/market_chart` (`GET /api/cg/rwa/:id/chart?days=1|7|30|365`), and 5-minute-cached `/coins/{id}` fundamentals powering full RWA and Solana token terminals.
@@ -183,7 +186,7 @@ Run all **7** additive SQL migrations in order inside your **Supabase SQL Editor
 
 ### 3. Verify & Deploy Backend + Web
 ```bash
-# Typecheck all packages & run 41 backend unit tests
+# Typecheck all packages & run 47 backend unit tests
 npm run typecheck
 npm --prefix apps/api test
 

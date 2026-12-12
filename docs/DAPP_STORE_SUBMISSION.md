@@ -10,8 +10,8 @@ Copy-ready metadata and asset checklist for submitting **Vyrona (`xyz.vyrona.app
 |---|---|
 | **App Name** | `Vyrona` |
 | **Android Package (`applicationId`)** | `xyz.vyrona.app` |
-| **Release Version** | `1.1.4` (`versionCode: 6`) |
-| **Release APK Artifact** | `dist/vyrona-v1.1.4-release.apk` (standalone signed `arm64-v8a` release APK, `usesCleartextTraffic="false"`) |
+| **Release Version** | `1.1.5` (`versionCode: 7`) |
+| **Release APK Artifact** | `dist/vyrona-v1.1.5-release.apk` (standalone signed `arm64-v8a` release APK, `usesCleartextTraffic="false"`) |
 | **Signing Keystore** | Dedicated RSA 2048 keystore (`QuSwg7bpXj`, `validity 10000`, never shared with Google Play) |
 | **Release Certificate SHA-256** | `FC:CA:F0:16:AD:44:EB:AA:70:5A:CC:32:1B:27:04:91:ED:EF:26:A8:E8:D8:85:3D:B9:C9:70:61:02:9A:1E:AA` |
 | **Primary Category** | `Social` (Secondary: `Finance` / `Crypto Intelligence`) |
@@ -69,6 +69,6 @@ Copy-ready metadata and asset checklist for submitting **Vyrona (`xyz.vyrona.app
 
 ## 5. UGC & Policy Review Notes for Reviewers
 
-- **Test Account / Wallet:** Install `fakewallet-v1-release.apk` (`v2.2.1`, Solana Devnet) alongside `vyrona-v1.1.4-release.apk`. One tap signs in via MWA SIWS with no phone number or real funds required.
+- **Test Account / Wallet:** Install `fakewallet-v1-release.apk` (`v2.2.1`, Solana Devnet) alongside `vyrona-v1.1.5-release.apk`. One tap signs in via MWA SIWS with no phone number or real funds required.
 - **Permissions Declared:** `CAMERA` (QR/address scanning and profile/room photos), `RECORD_AUDIO` (active strictly while holding the voice message record button; zero background recording), `POST_NOTIFICATIONS` (optional price/liquidity alerts). `SYSTEM_ALERT_WINDOW` is explicitly removed.
 - **UGC Controls:** Long-press any message to **Report** or **Block** a wallet; manage blocked wallets and permanently erase all off-chain profile, message, alert, and private Storage media records under **Profile → Delete Account & Off-Chain Data**.
