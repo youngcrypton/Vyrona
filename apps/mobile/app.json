@@ -9,7 +9,7 @@
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "package": "xyz.vyrona.app",
-      "versionCode": 6,
+      "versionCode": 7,
       "predictiveBackGestureEnabled": false,
       "intentFilters": [
         {
@@ -42,7 +42,7 @@
     },
     "name": "Vyrona",
     "owner": "vyrona",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "orientation": "portrait",
     "plugins": [
       "./plugins/with-vyrona-release",

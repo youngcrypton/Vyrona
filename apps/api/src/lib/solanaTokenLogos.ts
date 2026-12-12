@@ -81,7 +81,11 @@ export function sanitizeLogoUrl(raw: string | null | undefined): string | null {
 
   if (!trimmed.startsWith('https://')) return null;
   if (trimmed.length > 1000) return null;
-  if (trimmed.toLowerCase().includes('missing.png')) return null;
+  const lowerTrimmed = trimmed.toLowerCase();
+  if (lowerTrimmed.includes('missing.png')) return null;
+  // Reject Cloudflare-gated GeckoTerminal asset proxies that return HTTP 403 on Android mobile clients
+  // so tokens cleanly fall through to CoinGecko CDN or on-chain Metaplex/IPFS logos.
+  if (lowerTrimmed.startsWith('https://assets.geckoterminal.com/')) return null;
   if (/\.\?(?:|$)|\.$/.test(trimmed)) return null;
 
   return trimmed;

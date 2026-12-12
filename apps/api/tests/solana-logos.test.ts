@@ -42,6 +42,7 @@ test('sanitizeLogoUrl rejects broken CoinGecko .? 403 URLs, trailing dots, missi
   );
   assert.equal(sanitizeLogoUrl('https://coin-images.coingecko.com/coins/images/1/large/token.'), null);
   assert.equal(sanitizeLogoUrl('https://assets.coingecko.com/coins/images/missing.png'), null);
+  assert.equal(sanitizeLogoUrl('https://assets.geckoterminal.com/opaque403hash'), null);
   assert.equal(sanitizeLogoUrl('http://insecure.example.com/logo.png'), null);
   assert.equal(sanitizeLogoUrl('   '), null);
   assert.equal(sanitizeLogoUrl(null), null);

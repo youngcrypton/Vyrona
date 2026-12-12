@@ -238,8 +238,53 @@ export interface RwaMarketItem {
   heuristic: VyronaSafetyHeuristic
 }
 
+export interface GroupedSearchTokenItem {
+  tokenAddress: string
+  poolAddress: string
+  name: string
+  symbol: string
+  priceUsd: number | null
+  change24hPct: number | null
+  liquidityUsd: number | null
+  volume24hUsd: number | null
+  imageUrl: string | null
+  coingeckoCoinId: string | null
+  isVerified: boolean
+  isWrapped: boolean
+  poolCount: number
+  pools: Array<{
+    poolAddress: string
+    pair: string
+    dex: string
+    priceUsd: number | null
+    change24hPct: number | null
+    liquidityUsd: number | null
+    volume24hUsd: number | null
+    poolCreatedAt: string
+  }>
+}
+
+export interface SearchMarketPoolItem {
+  poolAddress: string
+  pair: string
+  dex: string
+  tokenAddress: string
+  name: string
+  symbol: string
+  priceUsd: number | null
+  change24hPct: number | null
+  liquidityUsd: number | null
+  volume24hUsd: number | null
+  poolCreatedAt: string
+  imageUrl: string | null
+  isVerified: boolean
+  isWrapped: boolean
+}
+
 export interface SearchAssetsResponse {
   query: string
+  tokens?: GroupedSearchTokenItem[]
+  markets?: SearchMarketPoolItem[]
   solanaTokens: Array<{
     tokenAddress: string
     poolAddress: string
@@ -258,6 +303,46 @@ export interface SearchAssetsResponse {
     change24hPct: number | null
     imageUrl: string | null
   }>
+  filteredSpoofCount?: number
+  updatedAt?: string
+  attribution: AttributionDTO
+}
+
+export interface SolanaDiscoverPoolItem extends PulsePoolItem {
+  dex: string
+}
+
+export interface SolanaDiscoverCoinItem {
+  id: string
+  tokenAddress: string
+  name: string
+  symbol: string
+  priceUsd: number | null
+  change24hPct: number | null
+  marketCapUsd: number | null
+  fdvUsd: number | null
+  volume24hUsd: number | null
+  marketCapRank: number | null
+  imageUrl: string | null
+}
+
+export interface SolanaDiscoverParams {
+  mode: 'pools' | 'coins'
+  dex?: 'all' | 'raydium' | 'orca' | 'meteora' | 'pumpswap'
+  minLiquidity?: number
+  minMarketCap?: number
+  minVolume?: number
+  sort?: string
+  goodGtScore?: boolean
+  page?: number
+}
+
+export interface SolanaDiscoverResponse {
+  mode: 'pools' | 'coins'
+  page: number
+  hasMore: boolean
+  items: SolanaDiscoverPoolItem[] | SolanaDiscoverCoinItem[]
+  updatedAt: string
   attribution: AttributionDTO
 }
 
@@ -840,6 +925,19 @@ export function fetchPoolLiquidityEvents(poolAddress: string): Promise<Liquidity
 
 export function searchVyronaAssets(q: string): Promise<SearchAssetsResponse> {
   return apiFetch(`/api/cg/solana/search?q=${encodeURIComponent(q)}`)
+}
+
+export function fetchSolanaDiscover(params: SolanaDiscoverParams): Promise<SolanaDiscoverResponse> {
+  const qs = new URLSearchParams()
+  qs.set('mode', params.mode)
+  if (params.dex && params.dex !== 'all') qs.set('dex', params.dex)
+  if (params.minLiquidity && params.minLiquidity > 0) qs.set('minLiquidity', String(params.minLiquidity))
+  if (params.minMarketCap && params.minMarketCap > 0) qs.set('minMarketCap', String(params.minMarketCap))
+  if (params.minVolume && params.minVolume > 0) qs.set('minVolume', String(params.minVolume))
+  if (params.sort) qs.set('sort', params.sort)
+  if (params.goodGtScore) qs.set('goodGtScore', 'true')
+  if (params.page && params.page > 1) qs.set('page', String(params.page))
+  return apiFetch<SolanaDiscoverResponse>(`/api/cg/solana/discover?${qs.toString()}`)
 }
 
 export function searchUsers(
