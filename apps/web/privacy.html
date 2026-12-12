@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Vyrona</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif; background: #07080C; color: #F4F6FA; line-height: 1.65; }
+      main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+      h1 { font-size: 32px; margin-bottom: 6px; }
+      h2 { font-size: 18px; margin-top: 28px; color: #F4F6FA; }
+      p, li { color: #8F9BB0; font-size: 15px; }
+      a { color: #14F195; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">← Back to Vyrona</a></p>
+      <h1>Privacy Policy</h1>
+      <p>Effective Date: December 9, 2026 · App Package: <code>xyz.vyrona.app</code></p>
+
+      <h2>1. Data We Collect</h2>
+      <ul>
+        <li><strong>Wallet Identity:</strong> Your public Solana wallet address, optional display name, bio, profile picture, resolved mainnet <code>.skr</code> domain, and server-verified Seeker Genesis Token status. Vyrona does not collect phone numbers or private keys.</li>
+        <li><strong>Messages, Voice Notes &amp; Files:</strong> Text messages, reactions, voice notes (up to 60 seconds), shared files (PDFs, images, TXT, CSV up to 5 MB), signed alpha call payloads, price alert rules, and moderation reports/blocks you submit inside Vyrona.</li>
+        <li><strong>Optional Device Permissions:</strong>
+          <ul>
+            <li><strong>Camera:</strong> Strictly on-device for scanning Solana QR codes / token addresses and capturing profile or room photos.</li>
+            <li><strong>Microphone:</strong> Used <em>only</em> while you press and hold the record button to capture a voice message. Vyrona never records audio in the background.</li>
+            <li><strong>Notifications &amp; Photo Library:</strong> Optional permissions for price/liquidity alerts and choosing photos or files to share.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>2. How Data Is Protected</h2>
+      <p>
+        In the MVP release, all traffic is encrypted in transit over HTTPS/TLS and stored encrypted at rest in Supabase PostgreSQL with Row-Level Security (RLS). Voice notes and shared files are stored in a private encrypted-at-rest storage bucket with zero public URLs — access is authorized per room through Vyrona's HTTPS API using short-lived (~1 hour) signed links available only to eligible room members. End-to-end encrypted 1:1 direct messages are planned for Stage 2 and are not claimed in the MVP.
+      </p>
+
+      <h2>3. Third-Party Services</h2>
+      <p>
+        Market and on-chain token analytics are fetched server-side through Vyrona's HTTPS proxy from the CoinGecko API. On-chain transactions you explicitly approve in your wallet (such as Devnet Memo proofs or tips) are broadcast to the public Solana network and cannot be erased once confirmed on-chain.
+      </p>
+
+      <h2>4. Account &amp; Off-Chain Data Deletion</h2>
+      <p>
+        You may permanently delete your Vyrona account and off-chain data at any time directly inside the app under <strong>Profile → Delete Account &amp; Off-Chain Data</strong>. This permanently deletes your private voice notes and shared files from storage, removes your profile, price alerts, notification tokens, room memberships, and moderation records, and scrubs authored off-chain message text.
+      </p>
+    </main>
+  </body>
+</html>

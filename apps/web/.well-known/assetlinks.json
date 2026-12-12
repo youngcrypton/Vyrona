@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "xyz.vyrona.app",
+      "sha256_cert_fingerprints": [
+        "FC:CA:F0:16:AD:44:EB:AA:70:5A:CC:32:1B:27:04:91:ED:EF:26:A8:E8:D8:85:3D:B9:C9:70:61:02:9A:1E:AA"
+      ]
+    }
+  }
+]

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join Vyrona Room — Verified Crypto Chats</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+        background: #07080C;
+        color: #E9EEF4;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #11131A;
+        border: 1px solid #1F2330;
+        border-radius: 24px;
+        padding: 28px 24px;
+        text-align: center;
+      }
+      .logo {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        border: 1px solid #1F2330;
+        margin-bottom: 14px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #0D241C;
+        border: 1px solid #1E4D3B;
+        color: #14F195;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 500;
+        margin: 12px 0 8px;
+        color: #E9EEF4;
+      }
+      p {
+        margin: 0 0 20px;
+        font-size: 14px;
+        color: #7D8B99;
+        line-height: 1.5;
+      }
+      .code-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #07080C;
+        border: 1px solid #1F2330;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+      .code-text {
+        font-size: 15px;
+        font-weight: 500;
+        color: #14F195;
+        letter-spacing: 0.06em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .copy-btn {
+        border: 1px solid #3B2667;
+        background: #22173A;
+        color: #E9EEF4;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .primary-btn {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-decoration: none;
+        background: #9945FF;
+        color: #FFFFFF;
+        border-radius: 999px;
+        padding: 14px 20px;
+        font-size: 15px;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+      .primary-btn:hover { background: #8A34F5; }
+      .secondary-link {
+        color: #7D8B99;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .secondary-link:hover { color: #E9EEF4; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="logo" src="/favicon.png" alt="Vyrona" />
+      <div><span class="badge">VYRONA INVITE · SOLANA SEEKER</span></div>
+      <h1>Open Invite in Vyrona</h1>
+      <p>Tap below to join this Vyrona group or channel directly on your Android device.</p>
+
+      <div class="code-box">
+        <span id="invite-code" class="code-text">...</span>
+        <button id="copy-btn" class="copy-btn" type="button">Copy Code</button>
+      </div>
+
+      <a id="open-btn" class="primary-btn" href="vyrona://">Open in Vyrona</a>
+      <a class="secondary-link" href="/">Learn about Vyrona</a>
+    </main>
+
+    <script>
+      (function () {
+        var parts = window.location.pathname.split('/').filter(Boolean);
+        var code = parts.length >= 2 && parts[0] === 'join' ? decodeURIComponent(parts[1]) : '';
+        var cleanCode = code.replace(/[^a-zA-Z0-9_-]/g, '');
+        var codeEl = document.getElementById('invite-code');
+        var openBtn = document.getElementById('open-btn');
+        var copyBtn = document.getElementById('copy-btn');
+
+        if (cleanCode) {
+          codeEl.textContent = cleanCode;
+          var deepLink = 'vyrona://join/' + encodeURIComponent(cleanCode);
+          openBtn.setAttribute('href', deepLink);
+          setTimeout(function () {
+            window.location.href = deepLink;
+          }, 350);
+        } else {
+          codeEl.textContent = 'Invalid invite';
+        }
+
+        copyBtn.addEventListener('click', function () {
+          if (!cleanCode) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cleanCode).then(function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy Code'; }, 1800);
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
