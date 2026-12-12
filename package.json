@@ -1,0 +1,12 @@
+{
+  "name": "vyrona-monorepo",
+  "private": true,
+  "scripts": {
+    "typecheck:shared": "npm --prefix packages/shared run typecheck",
+    "typecheck:api": "npm --prefix apps/api run typecheck",
+    "typecheck:mobile": "npm --prefix apps/mobile run typecheck",
+    "typecheck": "npm run typecheck:shared && npm run typecheck:api && npm run typecheck:mobile",
+    "api:dev": "npm --prefix apps/api run dev",
+    "api:deploy": "npm --prefix apps/api run deploy"
+  }
+}

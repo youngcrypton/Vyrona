@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Internal agent & planning documents (strictly local)
+GEMINI.md
+SOURCE_OF_TRUTH.md
+DESIGN.md
+docs/BUILD_PLAN.md
+
+# Local Remotion video rendering workspace (strictly local)
+apps/video/
+
+# Secrets & local environment files (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+!.env.example
+**/.env
+**/.env.local
+**/.env.*.local
+**/.dev.vars
+!**/.env.example
+!**/.dev.vars.example
+
+# Android signing keystores & push config secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+google-services.json
+**/google-services.json
+
+# Downloaded test APKs, binaries & archives
+tools/
+dist/
+*.apk
+*.aab
+*.zip
+
+# Expo / React Native / Android / Cloudflare build caches
+.expo/
+.wrangler/
+**/.wrangler/
+build/
+web-build/
+android/app/build/
+android/.gradle/
+ios/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
