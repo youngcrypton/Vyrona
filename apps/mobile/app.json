@@ -1,0 +1,131 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#07080C",
+        "foregroundImage": "./assets/brand/vyrona-logo-dark.png"
+      },
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "package": "xyz.vyrona.app",
+      "versionCode": 6,
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "vyrona-web.pages.dev",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "experiments": {
+      "reactCompiler": true,
+      "typedRoutes": true
+    },
+    "icon": "./assets/brand/vyrona-logo-dark.png",
+    "ios": {
+      "icon": "./assets/brand/vyrona-logo-dark.png"
+    },
+    "name": "Vyrona",
+    "owner": "vyrona",
+    "version": "1.1.4",
+    "orientation": "portrait",
+    "plugins": [
+      "./plugins/with-vyrona-release",
+      [
+        "expo-dev-client",
+        {
+          "showMenuAtLaunch": false,
+          "skipOnboarding": true
+        }
+      ],
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/vyrona-logo-dark.png",
+          "imageWidth": 112,
+          "android": {
+            "image": "./assets/brand/vyrona-logo-dark.png",
+            "imageWidth": 112
+          },
+          "backgroundColor": "#07080C"
+        }
+      ],
+      "expo-status-bar",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Vyrona uses the camera to scan Solana QR codes and token addresses.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Vyrona uses your photo library so you can choose a profile or channel picture.",
+          "microphonePermission": false,
+          "colors": {
+            "cropToolbarColor": "#FFFFFF",
+            "cropToolbarIconColor": "#1A1D21",
+            "cropToolbarActionTextColor": "#7C3AED",
+            "cropBackButtonIconColor": "#1A1D21",
+            "cropBackgroundColor": "#F3F4F7"
+          },
+          "dark": {
+            "colors": {
+              "cropToolbarColor": "#07080C",
+              "cropToolbarIconColor": "#E9EEF4",
+              "cropToolbarActionTextColor": "#9945FF",
+              "cropBackButtonIconColor": "#E9EEF4",
+              "cropBackgroundColor": "#050608"
+            }
+          }
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Vyrona uses your microphone only while you hold the record button to send a voice message.",
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ]
+    ],
+    "scheme": "vyrona",
+    "slug": "vyrona",
+    "userInterfaceStyle": "dark",
+    "web": {
+      "favicon": "./assets/images/favicon.png",
+      "output": "static"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c29d133a-9cfe-427a-950a-fa1a8be1502d"
+      }
+    }
+  }
+}

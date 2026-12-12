@@ -1,0 +1,33 @@
+{
+  "cli": {
+    "version": ">= 15.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "dapp-store": {
+      "distribution": "store",
+      "environment": "production",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://vyrona-web.pages.dev",
+        "EXPO_PUBLIC_APP_IDENTITY_URI": "https://vyrona-web.pages.dev",
+        "EXPO_PUBLIC_SOLANA_DEVNET_RPC_URL": "https://api.devnet.solana.com"
+      }
+    }
+  }
+}
