@@ -1,0 +1,17 @@
+# CoinGecko Analyst API Key (injected server-side as x-cg-pro-api-key only)
+COINGECKO_PRO_API_KEY=CG-YOUR-ANALYST-KEY
+
+# Supabase backend credentials
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
+SUPABASE_JWT_SECRET=YOUR_SUPABASE_JWT_SECRET
+
+# Solana RPC endpoints (backend-only)
+SOLANA_DEVNET_RPC_URL=https://api.devnet.solana.com
+SOLANA_MAINNET_RPC_URL=https://api.mainnet-beta.solana.com
+
+# SIWS expected domain (matches EXPO_PUBLIC_APP_IDENTITY_URI hostname, e.g. vyrona-web.pages.dev or vyrona.xyz)
+SIWS_DOMAIN=vyrona-web.pages.dev
+
+# Shared secret for protecting /api/internal/tick and /api/cg/quota
+INTERNAL_TICK_SECRET=CHANGE_ME_RANDOM_HEX

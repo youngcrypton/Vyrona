@@ -1,0 +1,26 @@
+{
+  "name": "@vyrona/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@coingecko/coingecko-typescript": "^9.1.0",
+    "@solana-mobile/skr-domain": "^1.1.1",
+    "@solana-mobile/skr-genesis-token": "^1.0.1",
+    "@solana/kit": "^8.5.0",
+    "@solana/wallet-standard-util": "^1.1.1",
+    "@supabase/supabase-js": "^2.49.4",
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.172.1"
+  }
+}

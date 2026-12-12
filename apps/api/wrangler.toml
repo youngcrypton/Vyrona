@@ -1,0 +1,12 @@
+name = "vyrona-api"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SOLANA_DEVNET_RPC_URL = "https://api.devnet.solana.com"
+SOLANA_MAINNET_RPC_URL = "https://api.mainnet-beta.solana.com"
+SIWS_DOMAIN = "vyrona-web.pages.dev"
+
+[triggers]
+crons = ["*/2 * * * *"]
