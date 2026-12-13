@@ -15,18 +15,18 @@ Built 100% net-new from scratch during December 2026 on top of the official Sola
 | **Terms of Service** | https://vyrona-web.pages.dev/terms |
 | **Android App Links (`assetlinks.json`)** | https://vyrona-web.pages.dev/.well-known/assetlinks.json |
 | **HTTPS API & CoinGecko Proxy** | https://vyrona-web.pages.dev/health *(routed via Cloudflare Pages `VYRONA_API` Service Binding to `vyrona-api`)* |
-| **Signed `arm64-v8a` Release APK (`v1.1.5`, `versionCode 7`)** | [Download v1.1.5 APK (EAS)](https://expo.dev/artifacts/eas/yYUZiKOKwUQ16tACLanRJEenu8QKohbubxTS8jwpAKE.apk) *(or attach `dist/vyrona-v1.1.5-release.apk` to GitHub Release `v1.1.5`)* |
-| **Demo Video (`<= 3 min`)** | `[ADD PUBLIC DEMO VIDEO URL HERE]` *(recording script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))* |
+| **Signed `arm64-v8a` Release APK (`v1.1.5`, `versionCode 7`)** | [Download vyrona-v1.1.5-release.apk](https://github.com/youngcrypton/Vyrona/releases/download/v1.1.5/vyrona-v1.1.5-release.apk) *(mirror: [EAS build artifact](https://expo.dev/artifacts/eas/yYUZiKOKwUQ16tACLanRJEenu8QKohbubxTS8jwpAKE.apk))* |
+| **Demo Video (`2:47`, `1080p`)** | [Watch vyrona-demo-1080p.mp4](https://github.com/youngcrypton/Vyrona/releases/download/v1.1.5/vyrona-demo-1080p.mp4) *(recording script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))* |
 | **dApp Store Submission Kit** | [docs/DAPP_STORE_SUBMISSION.md](docs/DAPP_STORE_SUBMISSION.md) |
 | **API & Database Contract** | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) |
 
 ### Phone Screenshots (`v1.1.5` Standalone Release APK — `1080 × 1920`)
 
-| Wallet-Native SIWS | Signed Alpha Calls | Live Token & RWA Cards | Token Intel (`GT Verified`) |
+| Wallet-Native SIWS | Signed Alpha Calls | Spoof-Filtered Solana Search | Solana Discovery Filters |
 |---|---|---|---|
-| ![Wallet Sign-In](assets/dapp-store/screenshots/01-wallet-sign-in.png) | ![Signed Alpha Calls](assets/dapp-store/screenshots/02-signed-alpha-calls.png) | ![Inline Token Cards](assets/dapp-store/screenshots/03-inline-token-cards.png) | ![Token Intel GT Score](assets/dapp-store/screenshots/06-token-intel-gt-score.png) |
+| ![Wallet Sign-In](assets/dapp-store/screenshots/01-wallet-sign-in.png) | ![Signed Alpha Calls](assets/dapp-store/screenshots/02-signed-alpha-calls.png) | ![Solana Search](assets/dapp-store/screenshots/v115-replace-01-solana-search.png) | ![Solana Filters](assets/dapp-store/screenshots/v115-replace-02-solana-filters.png) |
 
-*(Additional `1080 × 1920` captures — `@vyronaintelbot` commands, Pulse & Radar, CoinGecko Fundamentals & Holder Buckets, and Seeker Profile — are stored in `assets/dapp-store/screenshots/`.)*
+*(Additional `1080 × 1920` captures — live token cards, `@vyronaintelbot` commands, Token Intel `GT Score`, CoinGecko Fundamentals & Holder Buckets, and Seeker Profile — are stored in `assets/dapp-store/screenshots/`.)*
 
 ---
 
