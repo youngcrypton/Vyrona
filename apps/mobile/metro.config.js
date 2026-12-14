@@ -18,4 +18,4 @@ uniwindConfig.cacheStores = ({ FileStore }) => [
   new FileStore({ root: path.join(__dirname, 'node_modules', '.cache', 'metro') }),
 ]
 
-module.exports = uniwindConfig
+module.exports = uniwindConfig;
