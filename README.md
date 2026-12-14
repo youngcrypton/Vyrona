@@ -15,12 +15,12 @@ Built 100% net-new from scratch during December 2026 on top of the official Sola
 | **Terms of Service** | https://vyrona-web.pages.dev/terms |
 | **Android App Links (`assetlinks.json`)** | https://vyrona-web.pages.dev/.well-known/assetlinks.json |
 | **HTTPS API & CoinGecko Proxy** | https://vyrona-web.pages.dev/health *(routed via Cloudflare Pages `VYRONA_API` Service Binding to `vyrona-api`)* |
-| **Signed `arm64-v8a` Release APK (`v1.1.5`, `versionCode 7`)** | [Download vyrona-v1.1.5-release.apk](https://github.com/youngcrypton/Vyrona/releases/download/v1.1.5/vyrona-v1.1.5-release.apk) *(mirror: [EAS build artifact](https://expo.dev/artifacts/eas/yYUZiKOKwUQ16tACLanRJEenu8QKohbubxTS8jwpAKE.apk))* |
+| **Signed `arm64-v8a` Release APK (`v1.1.6`, `versionCode 8`)** | [Download vyrona-v1.1.6-release.apk](https://github.com/youngcrypton/Vyrona/releases/download/v1.1.6/vyrona-v1.1.6-release.apk) *(mirror: [EAS build artifact](https://expo.dev/artifacts/eas/Uug7Yp_aUC9bfp0oas9km9S04R2w79gLT-daxgTq72w.apk))* |
 | **Demo Video (`2:47`, `1080p`)** | [Watch Live Demo on X](https://x.com/young_crypton/status/2132500077788721504) *(recording script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))* |
 | **dApp Store Submission Kit** | [docs/DAPP_STORE_SUBMISSION.md](docs/DAPP_STORE_SUBMISSION.md) |
 | **API & Database Contract** | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) |
 
-### Phone Screenshots (`v1.1.5` Standalone Release APK — `1080 × 1920`)
+### Phone Screenshots (`v1.1.6` Standalone Release APK — `1080 × 1920`)
 
 | Wallet-Native SIWS | Signed Alpha Calls | Spoof-Filtered Solana Search | Solana Discovery Filters |
 |---|---|---|---|
@@ -32,11 +32,11 @@ Built 100% net-new from scratch during December 2026 on top of the official Sola
 
 ## Judge Quick-Test Guide (`fakewallet-v1-release.apk`, Zero Real Funds)
 
-All wallet signing, alpha calls, Memo proofs, and SOL tips target **Solana Devnet**, while SGT and `.skr` domain lookups run read-only on Solana mainnet from the backend. No physical Seeker hardware or real funds are needed:
+All wallet signing (`signIn` SIWS, `signMessages` alpha calls), SGT verification, `.skr` domain lookups, and SOL tips default to **Solana Mainnet-Beta (`solana:mainnet`)** for full Solana dApp Store (`WAL-001`) compliance — and `fakewallet-v1-release.apk` still completes SIWS sign-in and signed alpha calls with zero real funds:
 
-1. **Install Fake Wallet & Vyrona `v1.1.5` side-by-side** on any Android device or `arm64-v8a` emulator:
-   - Fake Wallet (`v2.2.1`): https://github.com/solana-mobile/mobile-wallet-adapter/releases/download/v2.2.1/fakewallet-v1-release.apk *(switch cluster to Devnet and airdrop test SOL if testing Memo proofs or Devnet SOL tips)*.
-   - Vyrona `v1.1.5` (`xyz.vyrona.app`): install from the signed APK link above.
+1. **Install Fake Wallet & Vyrona `v1.1.6` side-by-side** on any Android device or `arm64-v8a` emulator:
+   - Fake Wallet (`v2.2.1`): https://github.com/solana-mobile/mobile-wallet-adapter/releases/download/v2.2.1/fakewallet-v1-release.apk *(or any MWA wallet / Seeker Seed Vault on Mainnet)*.
+   - Vyrona `v1.1.6` (`xyz.vyrona.app`): install from the signed APK link above.
 2. **Sign In via MWA SIWS:** Tap **Sign In with Solana Wallet** → select Fake Wallet → approve the single-use SIWS nonce (`vyrona-web.pages.dev`).
 3. **Explore Seeded Live Channels:** Fresh installs open directly into live seeded channels — **Solana Pulse**, **RWA & xStocks**, and **Seeker Verified Alpha** (SGT posting gate enforced server-side).
 4. **Inspect Pulse Search, Solana Discovery Filters & RWA Intelligence:** Open **Pulse** → check the pinned `SKR` spotlight, search `$BTC` or `$ETH` to see spoof-filtered **Tokens | Markets** views with expandable inline Solana DEX pools (`N pools ▾`), tap **Filters** to filter **Solana DEX Pools** (Raydium, Orca, Meteora, PumpSwap, Min Liquidity, Min Volume, `Good GT Score`) or **Solana Ecosystem Coins** (Market Cap / Volume), and tap **`NVDA`** or any Solana token for full multi-timeframe charts, Buy/Sell pressure, official 5-pillar `GT Score`, holder buckets, whales, and live swaps.
