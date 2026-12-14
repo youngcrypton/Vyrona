@@ -9,7 +9,7 @@ export interface SiwsChallenge {
   uri: string;
   issuedAt: string;
   expirationTime: string;
-  chainId: 'solana:devnet';
+  chainId: 'solana:mainnet' | 'solana:devnet';
   version: '1';
 }
 
@@ -41,7 +41,7 @@ export function buildSiwsChallenge(domain: string, nowMs = Date.now()): SiwsChal
     uri: `https://${domain}`,
     issuedAt,
     expirationTime,
-    chainId: 'solana:devnet',
+    chainId: 'solana:mainnet',
     version: '1',
   };
 }

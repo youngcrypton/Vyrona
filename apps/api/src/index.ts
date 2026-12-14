@@ -29,7 +29,7 @@ app.get('/health', (c) => {
   return c.json({
     ok: true,
     service: 'vyrona-api',
-    cluster: 'solana:devnet',
+    cluster: 'solana:mainnet',
     siwsDomain: c.env.SIWS_DOMAIN,
     ts: new Date().toISOString(),
   });

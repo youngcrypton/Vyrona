@@ -7,6 +7,7 @@ import {
 } from '@wallet-ui/react-native-kit'
 import type { SolanaClusterId } from '@wallet-ui/react-native-kit'
 
+import { ENV } from '@/config/env'
 import type { SyncCache } from '@/features/cluster/data-access/sync-cache'
 
 export interface AppCluster {
@@ -35,13 +36,18 @@ interface StoredClusterState {
   clusters?: StoredCluster[]
 }
 
-const DEFAULT_CLUSTER_ID = 'solana:devnet' as SolanaClusterId
+const DEFAULT_CLUSTER_ID = 'solana:mainnet' as SolanaClusterId
 
 export const DEFAULT_CLUSTERS = [
   {
+    id: 'solana:mainnet' as SolanaClusterId,
+    label: 'Mainnet',
+    url: ENV.solanaMainnetRpcUrl,
+  },
+  {
     id: 'solana:devnet' as SolanaClusterId,
     label: 'Devnet',
-    url: 'https://api.devnet.solana.com',
+    url: ENV.solanaDevnetRpcUrl,
   },
   {
     id: 'solana:testnet' as SolanaClusterId,
@@ -51,11 +57,6 @@ export const DEFAULT_CLUSTERS = [
   {
     id: 'solana:localnet' as SolanaClusterId,
     label: 'Localhost',
-    url: '',
-  },
-  {
-    id: 'solana:mainnet' as SolanaClusterId,
-    label: 'Mainnet',
     url: '',
   },
 ] as const satisfies readonly Omit<AppCluster, 'isEnabled'>[]

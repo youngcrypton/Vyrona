@@ -189,7 +189,9 @@ export function AlphaCallCard({
           <Pressable
             onPress={() =>
               void Linking.openURL(
-                `https://explorer.solana.com/tx/${call.memoTxSignature}?cluster=devnet`,
+                call.cluster === 'solana:devnet'
+                  ? `https://explorer.solana.com/tx/${call.memoTxSignature}?cluster=devnet`
+                  : `https://explorer.solana.com/tx/${call.memoTxSignature}`,
               )
             }
             style={({ pressed }) => ({

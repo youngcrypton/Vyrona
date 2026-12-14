@@ -391,7 +391,7 @@ export interface SiwsChallengeResponse {
   uri: string
   issuedAt: string
   expirationTime: string
-  chainId: 'solana:devnet'
+  chainId: 'solana:mainnet' | 'solana:devnet'
   version: '1'
 }
 

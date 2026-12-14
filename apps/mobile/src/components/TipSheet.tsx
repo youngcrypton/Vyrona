@@ -5,7 +5,7 @@ import { Modal, Pressable, Text, TextInput, View } from 'react-native'
 import { useDevnetTip } from '@/features/solana/useDevnetTip'
 import { useVyronaTheme } from '@/theme/vyrona-theme'
 
-const PRESET_SOL = [0.01, 0.05, 0.1] as const
+const PRESET_SOL = [0.001, 0.01, 0.05] as const
 
 export function TipSheet({
   visible,
@@ -62,7 +62,7 @@ export function TipSheet({
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Ionicons color={colors.signalMint} name="flash-outline" size={20} />
               <Text style={[typography.title, { fontSize: 18, color: colors.textStrong }]}>
-                Send Devnet SOL Tip
+                Send SOL Tip
               </Text>
             </View>
             <Pressable onPress={onClose} style={{ padding: 4 }}>
@@ -71,7 +71,7 @@ export function TipSheet({
           </View>
 
           <Text style={[typography.bodySmall, { color: colors.textSecondary }]}>
-            Tipping <Text style={{ fontWeight: '600', color: colors.textStrong }}>{recipientLabel}</Text> on Solana Devnet (uses free test SOL).
+            Tipping <Text style={{ fontWeight: '600', color: colors.textStrong }}>{recipientLabel}</Text> on Solana Mainnet.
           </Text>
 
           <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -144,7 +144,7 @@ export function TipSheet({
             })}
           >
             <Text style={[typography.label, { fontSize: 15, color: colors.onPrimary }]}>
-              {busy ? 'Opening Solana Wallet…' : `Send ${amountSol} Devnet SOL`}
+              {busy ? 'Opening Solana Wallet…' : `Send ${amountSol} SOL`}
             </Text>
           </Pressable>
         </View>

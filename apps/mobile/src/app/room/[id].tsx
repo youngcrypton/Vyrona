@@ -1575,7 +1575,9 @@ export default function ChatThreadScreen() {
                       <Pressable
                         onPress={() =>
                           void Linking.openURL(
-                            `https://explorer.solana.com/tx/${tip.txSignature}?cluster=devnet`,
+                            tip.cluster === 'solana:devnet'
+                              ? `https://explorer.solana.com/tx/${tip.txSignature}?cluster=devnet`
+                              : `https://explorer.solana.com/tx/${tip.txSignature}`,
                           )
                         }
                         style={({ pressed }) => ({
@@ -1601,7 +1603,7 @@ export default function ChatThreadScreen() {
                               { fontSize: 12, color: colors.signalMint },
                             ]}
                           >
-                            {tip.amountSol} Devnet SOL
+                            {tip.amountSol} {tip.cluster === 'solana:devnet' ? 'Devnet SOL' : 'SOL'}
                           </Text>
                         </View>
                         <Ionicons color={colors.signalMint} name="open-outline" size={13} />
@@ -2539,7 +2541,7 @@ export default function ChatThreadScreen() {
               <ActionSheetRow
                 icon="flash-outline"
                 color={colors.signalMint}
-                label="Tip Devnet SOL"
+                label="Tip SOL"
                 onPress={() => {
                   const target = actionTarget
                   setActionTarget(null)

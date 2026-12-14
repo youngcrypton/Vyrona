@@ -206,10 +206,10 @@ export function CreateAlphaCallSheet({
             >
               <View style={{ flex: 1, paddingRight: 10 }}>
                 <Text style={[typography.label, { fontSize: 13, color: colors.textStrong }]}>
-                  Anchor On-Chain Devnet Proof (Optional)
+                  Anchor On-Chain Memo Proof (Optional)
                 </Text>
                 <Text style={[typography.bodySmall, { fontSize: 11, color: colors.textSecondary }]}>
-                  Posts an immutable Solana Devnet Memo transaction
+                  Posts an immutable Solana Memo transaction
                 </Text>
               </View>
               <Switch

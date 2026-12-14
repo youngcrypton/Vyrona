@@ -30,7 +30,7 @@ export async function findRecentDevnetSignature(
 ): Promise<string | null> {
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      const res = await fetch(ENV.solanaDevnetRpcUrl, {
+      const res = await fetch(ENV.solanaMainnetRpcUrl, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({

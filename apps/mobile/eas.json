@@ -26,6 +26,7 @@
       "env": {
         "EXPO_PUBLIC_API_URL": "https://vyrona-web.pages.dev",
         "EXPO_PUBLIC_APP_IDENTITY_URI": "https://vyrona-web.pages.dev",
+        "EXPO_PUBLIC_SOLANA_MAINNET_RPC_URL": "https://api.mainnet-beta.solana.com",
         "EXPO_PUBLIC_SOLANA_DEVNET_RPC_URL": "https://api.devnet.solana.com"
       }
     }

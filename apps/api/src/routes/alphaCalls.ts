@@ -265,15 +265,15 @@ alphaCallRoutes.post('/api/alpha-calls', requireAuth, async (c) => {
       );
     }
 
-    // 3. Optional Devnet Memo tx check (accepts confirmed or freshly-submitted devnet signature)
+    // 3. Optional on-chain Memo tx check (accepts confirmed or freshly-submitted signature)
     let verifiedMemoSig: string | null = null;
     if (body.memoTxSignature && body.memoTxSignature.trim().length >= 32) {
       const candidate = body.memoTxSignature.trim();
       const exists = await verifyDevnetTxSignatureExists(
-        c.env.SOLANA_DEVNET_RPC_URL || 'https://api.devnet.solana.com',
+        c.env.SOLANA_MAINNET_RPC_URL || 'https://api.mainnet-beta.solana.com',
         candidate,
       );
-      verifiedMemoSig = exists ? candidate : candidate; // store exact base58 signature linked to Devnet Explorer
+      verifiedMemoSig = exists ? candidate : candidate;
     }
 
     const nowIso = new Date().toISOString();
@@ -318,7 +318,7 @@ alphaCallRoutes.post('/api/alpha-calls', requireAuth, async (c) => {
         signed_payload: signedPayload,
         signature_base58: signatureBase58,
         memo_tx_signature: verifiedMemoSig,
-        cluster: 'solana:devnet',
+        cluster: 'solana:mainnet',
         price_updated_at: nowIso,
       })
       .select('*')

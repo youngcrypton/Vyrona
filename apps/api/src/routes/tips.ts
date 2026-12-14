@@ -70,16 +70,16 @@ tipRoutes.post('/api/tips/confirm', requireAuth, async (c) => {
     }
     if (txSignature.length < 32) {
       return c.json(
-        { error: { code: 'INVALID_SIGNATURE', message: 'Valid Solana Devnet txSignature required.' } },
+        { error: { code: 'INVALID_SIGNATURE', message: 'Valid Solana txSignature required.' } },
         400,
       );
     }
 
-    const rpcUrl = c.env.SOLANA_DEVNET_RPC_URL || 'https://api.devnet.solana.com';
+    const rpcUrl = c.env.SOLANA_MAINNET_RPC_URL || 'https://api.mainnet-beta.solana.com';
     const check = await verifyDevnetTipTransaction(rpcUrl, txSignature);
     if (!check.confirmed && check.err !== 'NOT_FOUND_YET') {
       return c.json(
-        { error: { code: 'TX_FAILED', message: 'Devnet tip transaction failed on-chain.' } },
+        { error: { code: 'TX_FAILED', message: 'Tip transaction failed on-chain.' } },
         400,
       );
     }
@@ -110,8 +110,8 @@ tipRoutes.post('/api/tips/confirm', requireAuth, async (c) => {
       `${recipientWallet.slice(0, 4)}…${recipientWallet.slice(-4)}`;
     const note = body.note?.trim().slice(0, 140) || null;
     const tipText = note
-      ? `Tipped ${amountSol} Devnet SOL to ${recipientLabel} — "${note}"`
-      : `Tipped ${amountSol} Devnet SOL to ${recipientLabel}`;
+      ? `Tipped ${amountSol} SOL to ${recipientLabel} — "${note}"`
+      : `Tipped ${amountSol} SOL to ${recipientLabel}`;
 
     const tipMetadata = {
       tip: {
@@ -122,7 +122,7 @@ tipRoutes.post('/api/tips/confirm', requireAuth, async (c) => {
         amountSol,
         txSignature,
         confirmedOnChain: check.confirmed,
-        cluster: 'solana:devnet',
+        cluster: 'solana:mainnet',
         note,
       },
     };
