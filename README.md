@@ -16,7 +16,7 @@ Built 100% net-new from scratch during December 2026 on top of the official Sola
 | **Android App Links (`assetlinks.json`)** | https://vyrona-web.pages.dev/.well-known/assetlinks.json |
 | **HTTPS API & CoinGecko Proxy** | https://vyrona-web.pages.dev/health *(routed via Cloudflare Pages `VYRONA_API` Service Binding to `vyrona-api`)* |
 | **Signed `arm64-v8a` Release APK (`v1.1.5`, `versionCode 7`)** | [Download vyrona-v1.1.5-release.apk](https://github.com/youngcrypton/Vyrona/releases/download/v1.1.5/vyrona-v1.1.5-release.apk) *(mirror: [EAS build artifact](https://expo.dev/artifacts/eas/yYUZiKOKwUQ16tACLanRJEenu8QKohbubxTS8jwpAKE.apk))* |
-| **Demo Video (`2:47`, `1080p`)** | [Watch vyrona-demo-1080p.mp4](https://github.com/youngcrypton/Vyrona/releases/download/v1.1.5/vyrona-demo-1080p.mp4) *(recording script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))* |
+| **Demo Video (`2:47`, `1080p`)** | [Watch Live Demo on X](https://x.com/young_crypton/status/2132500077788721504) *(recording script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))* |
 | **dApp Store Submission Kit** | [docs/DAPP_STORE_SUBMISSION.md](docs/DAPP_STORE_SUBMISSION.md) |
 | **API & Database Contract** | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) |
 
